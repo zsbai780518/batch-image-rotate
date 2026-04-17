@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- 标题栏 -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@color/primary"
+        android:contentInsetStart="0dp">
+        
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            android:contentDescription="返回"
+            app:tint="@color/white" />
+        
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="分享邀请"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/white" />
+        
+    </androidx.appcompat.widget.Toolbar>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- 分享卡片 -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp"
+                    android:gravity="center">
+
+                    <!-- 图标 -->
+                    <ImageView
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:src="@drawable/ic_launcher_foreground"
+                        android:contentDescription="Logo" />
+
+                    <!-- 标题 -->
+                    <TextView
+                        android:id="@+id/tvAppName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="批量图片旋转"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary" />
+
+                    <!-- 描述 -->
+                    <TextView
+                        android:id="@+id/tvShareDesc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="邀请好友使用批量图片旋转\n好友注册后，您将获得 3 次免费使用权益"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_secondary"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp" />
+
+                    <!-- 邀请码标签 -->
+                    <TextView
+                        android:id="@+id/tvInviteLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:text="我的邀请码"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_primary" />
+
+                    <TextView
+                        android:id="@+id/tvShareCode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="13800138000"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/primary"
+                        android:fontFamily="monospace" />
+
+                    <!-- 登录按钮（未登录时显示） -->
+                    <Button
+                        android:id="@+id/btnLogin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="立即登录"
+                        android:textSize="16sp"
+                        android:backgroundTint="@color/primary"
+                        android:visibility="gone" />
+
+                    <!-- 复制按钮（已登录时显示） -->
+                    <Button
+                        android:id="@+id/btnCopyLink"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="复制邀请码"
+                        android:textSize="14sp"
+                        style="?android:attr/buttonBarButtonStyle" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- 分享方式 -->
+            <TextView
+                android:id="@+id/tvShareTo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="分享到"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="16dp" />
+
+            <!-- 微信分享 -->
+            <Button
+                android:id="@+id/btnShareWechat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="分享给微信好友"
+                android:textSize="16sp"
+                android:backgroundTint="#07C160"
+                android:drawableStart="@drawable/ic_wechat"
+                android:drawablePadding="8dp" />
+
+            <!-- 朋友圈分享 -->
+            <Button
+                android:id="@+id/btnShareMoments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="分享到朋友圈"
+                android:textSize="16sp"
+                style="?android:attr/buttonBarButtonStyle"
+                android:backgroundTint="#07C160"
+                android:drawableStart="@drawable/ic_wechat"
+                android:drawablePadding="8dp" />
+
+            <!-- QQ 分享 -->
+            <Button
+                android:id="@+id/btnShareQQ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="分享给 QQ 好友"
+                android:textSize="16sp"
+                style="?android:attr/buttonBarButtonStyle"
+                android:backgroundTint="#12B7F5"
+                android:drawableStart="@drawable/ic_qq"
+                android:drawablePadding="8dp" />
+
+            <!-- 保存二维码 -->
+            <Button
+                android:id="@+id/btnSaveQR"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="保存二维码"
+                android:textSize="16sp"
+                style="?android:attr/buttonBarButtonStyle" />
+
+            <!-- 登录注册入口 -->
+            <TextView
+                android:id="@+id/tvLoginRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="24dp"
+                android:text="还没有账号？点击登录/注册"
+                android:textSize="14sp"
+                android:textColor="@color/primary"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- 说明 -->
+            <TextView
+                android:id="@+id/tvDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="• 好友通过您的邀请码注册后，您将获得 3 次免费使用权益\n• 邀请码不区分大小写\n• 可多次邀请，奖励可累计"
+                android:textSize="12sp"
+                android:textColor="@color/text_secondary"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>
